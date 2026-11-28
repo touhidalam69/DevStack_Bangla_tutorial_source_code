@@ -40,7 +40,7 @@ DevStack Bangla চ্যানেলের ভিডিওগুলোর sourc
 | 51 | [Will AI Cut Bangladesh's IT and Freelancing Jobs? Real Data and a Real Test](src/ai-bd-freelancing) | Node.js | [▶ Watch](https://youtu.be/DY4fLo6ArLA) |
 | 52 | [AI Agent Bangla Tutorial: Build Your Own Free, Local AI Agent (Node.js + Ollama)](src/ai-agent-local) | Node.js | [▶ Watch](https://youtu.be/VKRF0GqJJ18) |
 | 53 | [Software Engineer Salary in Bangladesh 2026: Real Data by Experience, and the Job Market](src/bd-software-salary) | Node.js | [▶ Watch](https://youtu.be/2aC1aum3RS0) |
-|  | [Build an App with AI: Claude Code Tutorial, Zero to Live (Bangla)](src/ai-app-claude-code) | Node.js | Coming soon |
+|  | [Build an App with AI: Claude Code Tutorial, Zero to Live (Bangla)](src/ai-app-claude-code) | Node.js | [▶ Watch](https://youtu.be/C666JprRJx0) |
 |  | [What is Jev? TypeSafe's AI Model That Gives Decisions, Not Text (C# Demo)](src/what-is-jev) | .NET 10 | [▶ Watch](https://youtu.be/3H4fZ-bM6IU) |
 <!-- videos:end -->
 
