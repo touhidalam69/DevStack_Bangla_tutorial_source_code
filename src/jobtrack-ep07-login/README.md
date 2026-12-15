@@ -6,7 +6,7 @@
 
 > Source code for **ASP.NET Core Identity + Angular Login Bangla: JWT না Cookie? | Ep 7** on [DevStack Bangla](https://www.youtube.com/@devstackbangla), narrated in Bangla with English subtitles.
 
-[← Ep 6: Pagination in ASP.NET Core Web API: Sorting, Filtering, Angular](../jobtrack-ep06-paging) · [All videos](../../README.md#videos)
+[← Ep 6: Pagination in ASP.NET Core Web API: Sorting, Filtering, Angular](../jobtrack-ep06-paging) · [All videos](../../README.md#videos) · [Ep 8: SQL Server Index and Execution Plan: Fix a Slow Query →](../jobtrack-ep08-index)
 
 ASP.NET Core Identity in Bangla: register and login in a .NET 10 Web API, and a login page, an auth guard and an HTTP interceptor in Angular 22. And the big question: in a browser app, a JWT in localStorage or an httpOnly cookie?
 

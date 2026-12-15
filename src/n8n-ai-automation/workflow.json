@@ -1,0 +1,227 @@
+{
+  "name": "Job email to JobTrack",
+  "nodes": [
+    {
+      "id": "95df4299-fc89-4d2d-b300-b2bd2989867b",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "4449cefd-1764-4a2e-8b52-1a6ad70a6f87",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "job-email",
+        "responseMode": "responseNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "4a3fcdbe-e688-48e3-ac9f-1e12031a8f2a",
+      "name": "Read the email",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "promptType": "define",
+        "hasOutputParser": true,
+        "batching": {},
+        "text": "=Read this job email. Find the company, the role, the status and the date I applied.\nStatus is one of: Applied, Interview, Offer, Rejected.\nWrite the date as YYYY-MM-DD.\n\nEmail:\n{{ $json.body.text }}"
+      }
+    },
+    {
+      "id": "dac434a1-1471-4ad1-811b-8492ea35f50e",
+      "name": "Ollama Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [
+        160,
+        220
+      ],
+      "parameters": {
+        "model": "qwen3:4b-instruct",
+        "options": {
+          "temperature": 0
+        }
+      },
+      "credentials": {
+        "ollamaApi": {
+          "id": "Fu7eEvWxBpbHA2aH",
+          "name": "Ollama account"
+        }
+      }
+    },
+    {
+      "id": "62920a61-ab5b-4aff-bc47-7e72634a6c6e",
+      "name": "Structured Output Parser",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        380,
+        220
+      ],
+      "parameters": {
+        "schemaType": "fromJson",
+        "jsonSchemaExample": "{\n  \"company\": \"Nimbus Labs\",\n  \"role\": \"Backend Developer\",\n  \"status\": \"Interview\",\n  \"appliedOn\": \"2026-12-02\"\n}"
+      }
+    },
+    {
+      "id": "c15cd282-7925-4a8f-9166-d3cfb55798d0",
+      "name": "Log in",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        600,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:5032/api/auth/login",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpCustomAuth",
+        "options": {}
+      },
+      "credentials": {
+        "httpCustomAuth": {
+          "id": "SwQLJJsVDSRtowNl",
+          "name": "JobTrack login"
+        }
+      }
+    },
+    {
+      "id": "7a68b7bd-c889-44ad-af85-ce2bd29665e6",
+      "name": "Add job",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        820,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:5032/api/jobs",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $json.accessToken }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "company",
+              "value": "={{ $('Read the email').item.json.output.company }}"
+            },
+            {
+              "name": "role",
+              "value": "={{ $('Read the email').item.json.output.role }}"
+            },
+            {
+              "name": "status",
+              "value": "={{ $('Read the email').item.json.output.status }}"
+            },
+            {
+              "name": "appliedOn",
+              "value": "={{ $('Read the email').item.json.output.appliedOn }}"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "8e24f825-1e6c-47bb-814f-3c3297c622d3",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1040,
+        0
+      ],
+      "parameters": {
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Read the email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Read the email",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Read the email",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read the email": {
+      "main": [
+        [
+          {
+            "node": "Log in",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log in": {
+      "main": [
+        [
+          {
+            "node": "Add job",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add job": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

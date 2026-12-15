@@ -37,10 +37,12 @@ DevStack Bangla চ্যানেলের ভিডিওগুলোর sourc
 | 18 | [Context Engineering vs Prompt Engineering in Bangla: One AI Agent, Three Runs](src/context-engineering) | Node.js | [▶ Watch](https://youtu.be/vaObYngXw5E) |
 | 19 | [async await in C#: Deadlock, async void and WhenAll (Bangla)](src/csharp-async-await) | .NET 10 | [▶ Watch](https://youtu.be/9sgvB4Ul8sM) |
 | 20 | [ASP.NET Core Identity + Angular Login: JWT or Cookie? \| Full Stack Ep 7 (Bangla)](src/jobtrack-ep07-login) | .NET 10, EF Core 10, SQL Server, Angular 22 | [▶ Watch](https://youtu.be/6IbIObRxpN4) |
+| 23 | [SQL Server Index and Execution Plan: Fix a Slow Query \| Full Stack Ep 8 (Bangla)](src/jobtrack-ep08-index) | .NET 10, EF Core 10, SQL Server, Angular 22 | Coming soon |
 | 51 | [Will AI Cut Bangladesh's IT and Freelancing Jobs? Real Data and a Real Test](src/ai-bd-freelancing) | Node.js | [▶ Watch](https://youtu.be/DY4fLo6ArLA) |
 | 52 | [AI Agent Bangla Tutorial: Build Your Own Free, Local AI Agent (Node.js + Ollama)](src/ai-agent-local) | Node.js | [▶ Watch](https://youtu.be/VKRF0GqJJ18) |
 | 53 | [Software Engineer Salary in Bangladesh 2026: Real Data by Experience, and the Job Market](src/bd-software-salary) | Node.js | [▶ Watch](https://youtu.be/2aC1aum3RS0) |
-|  | [Build an App with AI: Claude Code Tutorial, Zero to Live (Bangla)](src/ai-app-claude-code) | Node.js | [▶ Watch](https://youtu.be/C666JprRJx0) |
+| 54 | [Build an App with AI: Claude Code Tutorial, Zero to Live (Bangla)](src/ai-app-claude-code) | Node.js | [▶ Watch](https://youtu.be/C666JprRJx0) |
+| 55 | [n8n Tutorial: Free AI Automation on Your Own PC (Docker + Ollama) \| Bangla](src/n8n-ai-automation) |  | Coming soon |
 |  | [What is Jev? TypeSafe's AI Model That Gives Decisions, Not Text (C# Demo)](src/what-is-jev) | .NET 10 | [▶ Watch](https://youtu.be/3H4fZ-bM6IU) |
 <!-- videos:end -->
 
